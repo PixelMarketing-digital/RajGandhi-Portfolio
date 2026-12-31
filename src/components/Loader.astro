@@ -1,0 +1,23 @@
+<div id="page-loader" hidden role="status" aria-live="polite">
+  <div class="loader-inner">
+    <img src="/assets/mark.svg" alt="" width="48" height="48" />
+    <div class="loader-name">
+      Raj Gandhi<span>.</span>
+    </div>
+    <div class="loader-track" aria-hidden="true">
+      <div class="loader-progress"></div>
+    </div>
+    <span class="loader-label">Loading portfolio</span>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var loader = document.getElementById('page-loader');
+    if (!/^(#top|#home)?$/.test(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return;
+    loader.hidden = false;
+    window.portfolioLoaderTimeout = setTimeout(function () {
+      loader.hidden = true;
+    }, 2400);
+  })();
+</script>

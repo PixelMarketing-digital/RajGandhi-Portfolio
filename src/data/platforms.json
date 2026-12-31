@@ -1,0 +1,305 @@
+[
+  {
+    "id": "meta",
+    "name": "Meta Ads",
+    "icon": "meta",
+    "color": "#1877d4",
+    "heading": "Meta Ads",
+    "reports": [
+      {
+        "id": "healthcare",
+        "name": "Healthcare",
+        "type": "Lead Form & WhatsApp",
+        "image": "assets/dashboard-meta-healthcare.webp",
+        "width": 2048,
+        "height": 600,
+        "period": "1–30 September 2026",
+        "alt": "Meta Ads healthcare campaign dashboard, 1–30 September 2026, showing four campaigns with lead form and messaging results.",
+        "kpis": [
+          [
+            "1,257",
+            "Leads + WhatsApp messages"
+          ],
+          [
+            "₹39.90",
+            "Avg. CPR"
+          ],
+          [
+            "₹50,150.08",
+            "Total spent"
+          ],
+          [
+            "25%–30%",
+            "Avg. qualified leads (%)"
+          ]
+        ],
+        "goal": "Appointment & corporate health checkup enquiries",
+        "description": "Worked with a healthcare client to promote multiple services to patients and corporate decision-makers. Managed paid promotions through Lead Form and WhatsApp campaigns to generate appointment and corporate health checkup enquiries."
+      },
+      {
+        "id": "education",
+        "name": "Education",
+        "unit": "Leads",
+        "prev": 350,
+        "now": 490,
+        "spend": 73500,
+        "last": "4.2×",
+        "goal": "Course enquiries",
+        "description": "Separate course-specific ads from general admissions ads. Match the form to the programme and check how many enquiries turn into enrolments.",
+        "cost": "Cost per lead",
+        "lastLabel": "ROAS",
+        "type": "Meta campaigns"
+      },
+      {
+        "id": "food",
+        "name": "Food chain",
+        "type": "Lead Form & WhatsApp",
+        "image": "assets/dashboard-meta-food.webp",
+        "width": 2528,
+        "height": 576,
+        "alt": "Meta Ads food chain campaign dashboard, 25 April–5 May 2026, showing 2,678 messaging conversations, 3,145 lead form results and 1,628,900 impressions.",
+        "period": "25 April–5 May 2026",
+        "kpis": [
+          [
+            "5,823",
+            "Leads + WhatsApp chats"
+          ],
+          [
+            "₹8.41",
+            "Avg. cost per result"
+          ],
+          [
+            "₹48,994",
+            "Ad spend"
+          ],
+          [
+            "1.63M",
+            "Ad impressions"
+          ]
+        ],
+        "goal": "Big Offer, Big Response",
+        "description": "Executed a focused paid promotion for a food chain to amplify its offer in a short window. Sharp offer-led creatives and simple response options turned attention into action, delivering 5,823 leads and WhatsApp conversations in just 11 days."
+      },
+      {
+        "id": "home-decor",
+        "name": "Home Decor",
+        "type": "Lead Form",
+        "image": "assets/dashboard-meta-home-decor.webp",
+        "width": 2702,
+        "height": 542,
+        "alt": "Meta Ads home decor dashboard, 30 September–29 October 2025, showing 126 lead form results at $65.18 per lead.",
+        "period": "30 September–29 October 2025",
+        "kpis": [
+          [
+            "126",
+            "Leads generated"
+          ],
+          [
+            "$65.18",
+            "Cost per lead"
+          ],
+          [
+            "$8,213",
+            "Ad spend"
+          ],
+          [
+            "46",
+            "Site visits"
+          ]
+        ],
+        "goal": "Home Upgrade Leads",
+        "description": "Developed a paid promotion strategy to reach homeowners considering a property upgrade. Through focused audience targeting, compelling creatives and a streamlined enquiry form, the campaign generated 126 leads and supported 46 site visits."
+      },
+      {
+        "id": "real-estate",
+        "name": "Real estate",
+        "type": "Lead Form & WhatsApp",
+        "image": "assets/dashboard-meta-real-estate.webp",
+        "width": 2522,
+        "height": 574,
+        "alt": "Meta Ads real estate campaign dashboard, 1–31 August 2026, showing 158 lead form results and 117 messaging conversations.",
+        "period": "1–31 August 2026",
+        "kpis": [
+          [
+            "275",
+            "Leads + WhatsApp chats"
+          ],
+          [
+            "₹113.46",
+            "Avg. cost per result"
+          ],
+          [
+            "₹31,202",
+            "Total spend"
+          ],
+          [
+            "50",
+            "Site visits"
+          ]
+        ],
+        "goal": "Turning Property Interest into Site Visits",
+        "description": "A real estate project needed potential buyers, not just ad views. Through targeted paid promotion, lead forms and WhatsApp gave interested people two easy ways to enquire, helping move conversations towards a visit. My focus: the right audience, clear creatives and continuous improvement."
+      }
+    ]
+  },
+  {
+    "id": "google",
+    "name": "Google Ads",
+    "icon": "ads",
+    "color": "#28866b",
+    "heading": "Google Ads",
+    "reports": [
+      {
+        "id": "healthcare",
+        "name": "Healthcare",
+        "unit": "Leads",
+        "prev": 180,
+        "now": 252,
+        "spend": 63000,
+        "last": "3.4×",
+        "goal": "Appointment enquiries",
+        "description": "Target treatment and appointment intent with dedicated landing pages. Compare booked appointments with cost per lead.",
+        "cost": "Cost per lead",
+        "lastLabel": "ROAS",
+        "type": "Search"
+      },
+      {
+        "id": "education",
+        "name": "Education",
+        "unit": "Leads",
+        "prev": 220,
+        "now": 330,
+        "spend": 59400,
+        "last": "4.0×",
+        "goal": "Admissions enquiries",
+        "description": "Organise search campaigns around programmes, location and admissions intent. Track qualified enquiries and enrolments.",
+        "cost": "Cost per lead",
+        "lastLabel": "ROAS",
+        "type": "Search"
+      },
+      {
+        "id": "real-estate",
+        "name": "Real estate",
+        "unit": "Leads",
+        "prev": 120,
+        "now": 168,
+        "spend": 100800,
+        "last": "10",
+        "goal": "Property enquiries",
+        "description": "Use location and property-type search terms, matched landing pages and enquiry qualification. Compare site visits and bookings with spend.",
+        "cost": "Cost per lead",
+        "lastLabel": "Bookings",
+        "type": "Search"
+      },
+      {
+        "id": "home-services",
+        "name": "Home services",
+        "unit": "Leads",
+        "prev": 100,
+        "now": 145,
+        "spend": 43500,
+        "last": "4.1×",
+        "goal": "Local service leads",
+        "description": "Target high-intent service and location searches. Track calls, form submissions and confirmed jobs separately.",
+        "cost": "Cost per lead",
+        "lastLabel": "ROAS",
+        "type": "Search"
+      },
+      {
+        "id": "ecommerce",
+        "name": "E-commerce",
+        "unit": "Purchases",
+        "prev": 200,
+        "now": 290,
+        "spend": 87000,
+        "last": "4.8×",
+        "goal": "Online orders",
+        "description": "Group products by margin and demand, optimise shopping feeds and track purchase value. Adjust budget using revenue and contribution.",
+        "cost": "Cost per purchase",
+        "lastLabel": "ROAS",
+        "type": "Shopping"
+      }
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple Ads",
+    "icon": "apple",
+    "color": "#315fbc",
+    "heading": "Apple Ads",
+    "reports": [
+      {
+        "id": "installs",
+        "name": "App installs",
+        "type": "Search Results",
+        "image": "assets/dashboard-apple-installs.webp",
+        "width": 2296,
+        "height": 940,
+        "alt": "Apple Ads campaign dashboard, 24 November–24 December 2026, showing six campaigns in two markets, 5,001 total installs and $1.98 average CPA.",
+        "period": "24 November–24 December 2026",
+        "kpis": [
+          [
+            "5,001",
+            "App installs"
+          ],
+          [
+            "$1.98",
+            "Avg. cost per install"
+          ],
+          [
+            "$9,885",
+            "Ad spend"
+          ],
+          [
+            "56.56%",
+            "Tap-to-install rate"
+          ]
+        ],
+        "goal": "Scaling App Installs",
+        "description": "Managed six Apple Ads app install campaigns across two markets. Discovery campaigns for finding new keywords, combined with keyword targeting and ongoing bid optimisation, delivered 5,001 installs."
+      },
+      {
+        "id": "health-fitness",
+        "name": "Health & fitness",
+        "unit": "Installs",
+        "prev": 650,
+        "now": 910,
+        "spend": 63700,
+        "last": "2.4×",
+        "goal": "Subscription acquisition",
+        "description": "Group high-intent wellness keywords and test product page variants. Measure trial starts and subscriptions alongside installs.",
+        "cost": "Cost per install",
+        "lastLabel": "ROAS",
+        "type": "Search Results"
+      },
+      {
+        "id": "utilities",
+        "name": "Utilities",
+        "unit": "Installs",
+        "prev": 900,
+        "now": 1140,
+        "spend": 79800,
+        "last": "3.1×",
+        "goal": "Utility app discovery",
+        "description": "Use category and competitor keyword groups with separate bids. Track first-use activation and in-app purchases after install.",
+        "cost": "Cost per install",
+        "lastLabel": "ROAS",
+        "type": "Search Results"
+      },
+      {
+        "id": "lifestyle",
+        "name": "Lifestyle",
+        "unit": "Installs",
+        "prev": 500,
+        "now": 750,
+        "spend": 60000,
+        "last": "2.6×",
+        "goal": "Lifestyle app acquisition",
+        "description": "Compare brand and non-brand keyword performance. Prioritise keywords that deliver engaged new users.",
+        "cost": "Cost per install",
+        "lastLabel": "ROAS",
+        "type": "Search Results"
+      }
+    ]
+  }
+]

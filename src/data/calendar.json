@@ -1,0 +1,83 @@
+[
+  [
+    "Week",
+    "Day",
+    "Brand",
+    "Format",
+    "Creative brief",
+    "Call to action",
+    "KPI"
+  ],
+  [
+    "1",
+    "Mon",
+    "Santushti",
+    "Post",
+    "Berry bliss · Strawberry shake",
+    "Save for your next visit",
+    "Saves"
+  ],
+  [
+    "1",
+    "Tue",
+    "A4 Power Striker",
+    "Post",
+    "Bring the power · Teaser",
+    "Tag a teammate",
+    "Mentions"
+  ],
+  [
+    "1",
+    "Thu",
+    "Santushti",
+    "Post",
+    "Fudge rush · Chocolate shake",
+    "Share with a friend",
+    "Shares"
+  ],
+  [
+    "1",
+    "Sat",
+    "A4 Power Striker",
+    "Post",
+    "Make it count · Team spirit",
+    "Name your team",
+    "Comments"
+  ],
+  [
+    "2",
+    "Mon",
+    "Santushti",
+    "Story",
+    "Strawberry or chocolate?",
+    "Vote for a flavour",
+    "Poll responses"
+  ],
+  [
+    "2",
+    "Wed",
+    "A4 Power Striker",
+    "Reel",
+    "Your move · Motion poster",
+    "Tag your team",
+    "Shares"
+  ],
+  [
+    "2",
+    "Fri",
+    "Santushti",
+    "Reel",
+    "Pick your shake · Flavour vote",
+    "Comment with your pick",
+    "Replies"
+  ],
+  [
+    "2",
+    "Sun",
+    "A4 Power Striker",
+    "Story",
+    "Repost favourite team tags",
+    "Mention a teammate",
+    "Mentions"
+  ]
+]

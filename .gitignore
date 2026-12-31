@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+*.log
+.openai/
+public/assets/Raj-Gandhi-CV.pdf
+public/assets/mehta-interview.mp4

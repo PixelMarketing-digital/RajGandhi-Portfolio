@@ -1,0 +1,40 @@
+---
+import { existsSync } from 'node:fs';
+
+const hasCV = existsSync('public/assets/Raj-Gandhi-CV.pdf');
+---
+
+<a class="skip" href="#about">
+  Skip to profile
+</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top">
+      <img src="/assets/mark.svg" width="35" height="35" alt="" />
+      Raj Gandhi
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a class="current" href="#about">
+        About
+      </a>
+      <a href="#experience">Experience</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#certification">Certification</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    {hasCV && (
+      <a class="cv" href="/assets/Raj-Gandhi-CV.pdf" download="Raj-Gandhi-CV.pdf">
+        Download CV{' '}
+        <svg>
+          <use href="#download" />
+        </svg>
+      </a>
+    )}
+    <button class="menu" aria-label="Toggle menu" aria-controls="navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

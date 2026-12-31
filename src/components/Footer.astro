@@ -1,0 +1,44 @@
+<footer id="contact">
+  <div class="wrap">
+    <div class="outro reveal">
+      <div>
+        <h2>
+          Have a project
+          <br />
+          in mind?
+        </h2>
+        <p>Let’s make it perform.</p>
+      </div>
+      <div class="footart" aria-hidden="true">
+        <svg viewBox="0 0 360 310">
+          {Array.from({ length: 18 }, (_, i) => (
+            <ellipse cx="180" cy="155" rx="142" ry="53" transform={`rotate(${i * 10} 180 155)`} />
+          ))}
+        </svg>
+      </div>
+    </div>
+    <div class="contact">
+      <a href="mailto:raj.gandhi232@gmail.com">
+        <svg>
+          <use href="#mail" />
+        </svg>
+        raj.gandhi232@gmail.com
+      </a>
+      <button id="copy" aria-label="Copy email address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M4 16H3V3h13v1" />
+        </svg>
+      </button>
+      <span id="status" role="status"></span>
+    </div>
+    <div class="bottom">
+      <strong>Raj Gandhi</strong>
+      <a href="tel:+919408081151">+91 940 808 1151</a>
+      <a href="https://www.linkedin.com/in/rajgandhi08/" rel="noopener" target="_blank">
+        LinkedIn
+      </a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>

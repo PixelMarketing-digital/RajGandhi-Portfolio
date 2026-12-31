@@ -1,0 +1,23 @@
+---
+import type platforms from '../data/platforms.json';
+interface Props {
+  platform: (typeof platforms)[number];
+}
+const { platform } = Astro.props;
+---
+
+{platform.reports.map((report, index) => (
+  <button
+    class="sector"
+    type="button"
+    aria-controls="report"
+    aria-pressed={index === 0 ? 'true' : 'false'}
+    data-report={`${platform.id}-${report.id}`}
+    data-period={'period' in report ? report.period : undefined}
+  >
+    {report.name}
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  </button>
+))}

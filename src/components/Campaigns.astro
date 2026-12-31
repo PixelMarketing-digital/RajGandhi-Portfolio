@@ -1,0 +1,56 @@
+---
+import platforms from '../data/platforms.json';
+import CampaignReport from './CampaignReport.astro';
+import Industries from './Industries.astro';
+const first = platforms[0];
+const initial = first.reports[0];
+const period = 'period' in initial ? initial.period : '';
+---
+
+<div id="campaigns">
+  <div id="platform-scroll">
+    <div id="platform-options" role="group" aria-label="Advertising platforms">
+      {platforms.map((platform, index) => (
+        <button
+          type="button"
+          class="platform-choice"
+          data-platform={platform.id}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-controls="sectors report"
+        >
+          <svg aria-hidden="true">
+            <use href={`#${platform.icon}`} />
+          </svg>
+          <span>{platform.name}</span>
+        </button>
+      ))}
+      <span class="platform-indicator" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="note">
+    {period
+      ? 'Reported campaign results · ' + period
+      : 'Demo dashboard with illustrative figures. Compares two 30-day periods.'}
+  </p>
+  <div class="showcase">
+    <div id="sectors" aria-label="Industry">
+      <Industries platform={first} />
+    </div>
+    <div id="report" class:list={{ 'actual-case': !!period }} aria-live="polite">
+      <CampaignReport platform={first} report={initial} />
+    </div>
+  </div>
+  <!-- Templates keep inactive dashboards out of the initial image requests. -->
+  {platforms.map((platform) => (
+    <template id={`industries-${platform.id}`}>
+      <Industries platform={platform} />
+    </template>
+  ))}
+  {platforms.flatMap((platform) =>
+    platform.reports.map((report) => (
+      <template id={`report-${platform.id}-${report.id}`}>
+        <CampaignReport platform={platform} report={report} />
+      </template>
+    )),
+  )}
+</div>

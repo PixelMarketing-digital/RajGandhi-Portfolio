@@ -1,0 +1,113 @@
+---
+import { brands } from '../data/brands';
+import calendar from '../data/calendar.json';
+---
+
+<div id="content" hidden>
+  <div class="brand-tools">
+    <div class="brand-buttons">
+      <button class="round" aria-label="Previous card" id="previous-brand">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path transform="rotate(180 12 12)" d="M3 12h18m-8-8 8 8-8 8" />
+        </svg>
+      </button>
+      <button class="round" id="motion" aria-label="Pause carousel"></button>
+      <button class="round" aria-label="Next card" id="next-brand">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path transform="rotate(0)" d="M3 12h18m-8-8 8 8-8 8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="brand-window" role="region" aria-roledescription="carousel" aria-label="Brand campaigns">
+    <div id="creative"></div>
+  </div>
+  <div class="calendar">
+    <div>
+      <h3>Content calendar</h3>
+      <p>A two-week sample plan for Santushti and A4 Power Strikers.</p>
+    </div>
+    <button class="btn" id="preview">
+      Preview spreadsheet
+    </button>
+  </div>
+</div>
+<template id="brand-cards">
+  {brands.map(({ id, name, logo, items }) => (
+    <article class:list={['brand-card', id]} aria-label={name}>
+      <div class="brand-heading">
+        <span class="brand-mark" aria-hidden="true">
+          <img alt="" src={`/assets/${logo}.webp`} />
+        </span>
+        <h3>{name}</h3>
+      </div>
+      <div class="gallery">
+        {items.map(([asset, title, duration]) => (
+          <button
+            type="button"
+            class:list={['tile', { video: !!duration }]}
+            data-video={duration ? `/assets/${asset}.mp4` : undefined}
+            aria-label={`${duration ? 'Play video' : 'View post'} — ${name}, ${title}`}
+          >
+            <img
+              decoding="async"
+              alt={title}
+              src={`/assets/${asset}${duration ? '-poster' : ''}.webp`}
+            />
+            <span class="zoom" aria-hidden="true">
+              {duration ? (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 3v18l15-9Z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6M6 10h8m-4-4v8" />
+                </svg>
+              )}
+            </span>
+            {duration && <span class="duration">{duration}</span>}
+          </button>
+        ))}
+      </div>
+    </article>
+  ))}
+</template>
+<template id="calendar-preview">
+  <table>
+    <thead>
+      <tr>
+        {calendar[0].map((label) => (
+          <th scope="col">{label}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {calendar.slice(1).map((row) => (
+        <tr>
+          {row.map((value) => (
+            <td>{value}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <a class="btn" download="content-calendar.csv" href="/assets/content-calendar.csv">
+    Download CSV{' '}
+    <svg>
+      <use href="#download" />
+    </svg>
+  </a>
+</template>

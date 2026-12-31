@@ -1,0 +1,46 @@
+---
+import type platforms from '../data/platforms.json';
+
+type Platform = (typeof platforms)[number];
+interface Props {
+  platform: Platform;
+  report: Platform['reports'][number];
+}
+
+const { platform, report } = Astro.props;
+const money = (amount: number) => '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const demo = !('kpis' in report);
+const image = demo ? `assets/dashboard-${platform.id}-${report.id}.svg` : report.image;
+const alt = demo
+  ? `${report.name} · ${platform.name} · Demo — ${report.prev} to ${report.now} ${report.unit.toLowerCase()} over two 30-day periods`
+  : report.alt;
+const pairs = demo
+  ? [
+      [`+${Math.round((report.now / report.prev - 1) * 100)}%`, report.unit],
+      [money(report.spend / report.now), report.cost],
+      [money(report.spend), 'Budget'],
+      [report.last, report.lastLabel],
+    ]
+  : report.kpis;
+if (!pairs || !image || !alt) throw new Error(`Incomplete campaign data: ${platform.id} ${report.id}`);
+---
+
+<div class="shot">
+  <img
+    alt={alt}
+    src={`/${image}`}
+    width={demo ? 1100 : report.width}
+    height={demo ? 570 : report.height}
+    decoding="async"
+  />
+</div>
+<div class="kpis">
+  {pairs.map(([value, label]) => (
+    <div>
+      <b>{value}</b>
+      <span>{label}</span>
+    </div>
+  ))}
+</div>
+<h3>{report.goal}</h3>
+<p>{report.description}</p>

@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Loader from '../components/Loader.astro';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PreviewDialog from '../components/PreviewDialog.astro';
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6ee" />
+    <title>Raj Gandhi — Performance Marketing Specialist | Paid Media &amp; Business Growth</title>
+    <meta
+      name="description"
+      content="Raj Gandhi is a performance marketing specialist in Vadodara, India. Explore his work in paid acquisition, sales, content strategy and lead generation."
+    />
+    <link rel="preload" as="image" href="/assets/raj-color.webp" />
+    <link rel="icon" href="/assets/mark.svg" />
+  </head>
+  <body id="top">
+    <Loader />
+    <Icons />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <PreviewDialog />
+    <script>
+      import '../scripts/navigation.js';
+      import '../scripts/work.js';
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

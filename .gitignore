@@ -6,5 +6,4 @@ dist/
 .env.*
 *.log
 .openai/
-public/assets/Raj-Gandhi-CV.pdf
 public/assets/mehta-interview.mp4

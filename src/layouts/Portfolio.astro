@@ -42,7 +42,19 @@ import PreviewDialog from '../components/PreviewDialog.astro';
     <script>
       import '../scripts/navigation.js';
       import '../scripts/work.js';
-      import '../scripts/motion.js';
+
+      // Initial content and controls are ready without downloading GSAP.
+      // Motion loads on a real interaction (or on a deep link).
+      const motionEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'];
+      const loadMotion = () => {
+        motionEvents.forEach(event => window.removeEventListener(event, loadMotion));
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          import('../scripts/motion.js').catch(error => { console.warn('Scroll animation unavailable', error); });
+        }
+      };
+      if (location.hash && !/^(#top|#home)$/.test(location.hash)) loadMotion();
+      else motionEvents.forEach(event => window.addEventListener(event, loadMotion, { passive: true, once: true }));
+
     </script>
   </body>
 </html>

@@ -1,5 +1,3 @@
-import { startCarousel } from './carousel.js';
-
 const $ = (selector) => document.querySelector(selector);
 const clone = (id) => document.getElementById(id).content.cloneNode(true);
 const options = $('#platform-options');
@@ -105,6 +103,7 @@ track.addEventListener('click', (event) => {
 });
 $('#preview').onclick = () => openMedia('Sample content calendar', clone('calendar-preview'));
 
+let carouselLoad;
 tabs.forEach((button) =>
   button.addEventListener('click', () => {
     selectButton(button);
@@ -112,8 +111,21 @@ tabs.forEach((button) =>
       document.getElementById(tab.dataset.tab).hidden = tab !== button;
     });
     if (button.dataset.tab === 'content' && !track.children.length) {
-      track.append(clone('brand-cards'));
-      startCarousel(track, $('#brand-window'), modal);
+      // Do not fetch the brand media or animation library before this tab is opened.
+      const viewport = $('#brand-window');
+      if (!carouselLoad) {
+        viewport.setAttribute('aria-busy', 'true');
+        carouselLoad = import('./carousel.js').then(({ startCarousel }) => {
+          track.append(clone('brand-cards'));
+          startCarousel(track, viewport, modal);
+        }).catch((error) => {
+          console.warn("Carousel animation unavailable", error);
+          // Keep every project and its media accessible if animation loading fails.
+          track.replaceChildren(clone('brand-cards'));
+          track.classList.add('arc-fallback');
+          for (const control of document.querySelectorAll('#previous-brand, #next-brand, #motion, .arc-navigation')) control.hidden = true;
+        }).finally(() => viewport.removeAttribute('aria-busy'));
+      }
     }
     if (button.dataset.tab === 'campaigns') updateIndicator();
   }),

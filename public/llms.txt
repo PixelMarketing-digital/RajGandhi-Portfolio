@@ -1,0 +1,16 @@
+# Raj Gandhi — Performance Marketing Specialist
+
+> A professional marketing portfolio covering paid media, business growth, campaign reporting, and content strategy.
+
+Raj Gandhi is based in Vadodara, India. The portfolio covers Meta Ads, Google Ads, Apple Ads, lead generation, creative testing, performance tracking, CRM and marketing automation, and app store optimisation. Campaigns with illustrative rather than reported figures are explicitly identified as demos.
+
+## Portfolio
+
+- [Home and performance highlights](https://rajgandhi-portfolio.pages.dev/): Professional introduction and aggregate performance highlights.
+- [About and experience](https://rajgandhi-portfolio.pages.dev/#about): Professional background and approach to advertising.
+- [Expertise](https://rajgandhi-portfolio.pages.dev/#expertise): Paid media, tracking, content strategy, CRM, automation and app marketing.
+- [Performance marketing projects](https://rajgandhi-portfolio.pages.dev/#work): Industry-specific campaign examples.
+- [Content strategy projects](https://rajgandhi-portfolio.pages.dev/#content-strategy): Brand creative campaigns and a sample content calendar.
+- [Skills and tools](https://rajgandhi-portfolio.pages.dev/#skills): Marketing platforms, analytics, CRM and AI tools.
+- [Certification](https://rajgandhi-portfolio.pages.dev/#certification): Google Ads Search Professional Certification.
+- [Contact](https://rajgandhi-portfolio.pages.dev/#contact): Professional contact options.

@@ -84,3 +84,9 @@ areas.forEach((area, i) =>
     scenes.forEach((s, n) => s.classList.toggle('active', n === i));
   }),
 );
+
+// Stop decorative animation when the hero is not on screen.
+const hero = document.getElementById('home');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => hero.classList.toggle('hero-offscreen', !entry.isIntersecting)).observe(hero);
+}

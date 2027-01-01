@@ -16,8 +16,10 @@
     if (!/^(#top|#home)?$/.test(location.hash) || matchMedia('(prefers-reduced-motion: reduce)').matches)
       return;
     loader.hidden = false;
-    window.portfolioLoaderTimeout = setTimeout(function () {
-      loader.hidden = true;
-    }, 2400);
+    var hideLoader = function () { loader.hidden = true; };
+    setTimeout(hideLoader, 340);
+    window.addEventListener('wheel', hideLoader, { once: true, passive: true });
+    window.addEventListener('touchstart', hideLoader, { once: true, passive: true });
+    window.addEventListener('keydown', hideLoader, { once: true });
   })();
 </script>

@@ -74,8 +74,7 @@ export function startCarousel(track, viewport, modal) {
     const title = paused ? 'Play carousel' : 'Pause carousel';
     toggle.setAttribute('aria-label', title);
     toggle.title = title;
-    toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' +
-      (paused ? 'M7 4v16l13-8Z' : 'M6 5h4v14H6zM14 5h4v14h-4z') + '"/></svg>';
+    toggle.querySelector('path').setAttribute('d', paused ? 'M7 4v16l13-8Z' : 'M6 5h4v14H6zM14 5h4v14h-4z');
   }
 
   function schedule() {

@@ -4,101 +4,23 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 /* Local GSAP loader, hero motion and page-wide ScrollTrigger reveals. */
 (function () {
   'use strict';
-  const loader = document.getElementById('page-loader');
-  const closeLoader = () => {
-    clearTimeout(window.portfolioLoaderTimeout);
-    loader.hidden = true;
-  };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) {
-    closeLoader();
-    return;
-  }
+  if (motion.matches) return;
   gsap.registerPlugin(ScrollTrigger);
   const hero = document.querySelector('.hero');
-  const atHome = /^(#top|#home)?$/.test(location.hash) && scrollY < 40;
   const viewport = matchMedia('(min-width:741px)');
   const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
   const select = (s) => hero.querySelector(s);
   const ctx = gsap.context(() => {
     hero.classList.add('gsap-hero');
-    const name = hero.querySelectorAll('h1 span');
     const art = select('.art');
     const intro = select('.intro');
     const portrait = select('.portrait');
     const sun = select('.sun');
-    const dots = select('.dots');
     const cards = hero.querySelectorAll('.callout');
-    const traveller = select('.traveller');
-    const orbitPaths = hero.querySelectorAll('.orbit path:not(.traveller)');
-    const detail = ['.local', '.role', '.special', '.actions'].map(select);
-    const start = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-    const restore = () => {
-      start.progress(1);
-      closeLoader();
-    };
-    if (atHome) {
-      // Animate the existing composition in layers, without moving layout.
-      start
-        .fromTo(sun, { scale: 0.68, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.83 }, 0)
-        .fromTo(dots, { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.65 }, 0.1)
-        .fromTo(
-          portrait,
-          { y: 54, scale: 0.96, autoAlpha: 0 },
-          { y: 0, scale: 1, autoAlpha: 1, duration: 0.92 },
-          0.08,
-        )
-        .fromTo(
-          name,
-          { yPercent: 55, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: 0.72, stagger: 0.105 },
-          0.12,
-        )
-        .fromTo(
-          detail,
-          { y: 20, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.58, stagger: 0.08 },
-          0.24,
-        )
-        .fromTo(
-          cards,
-          { scale: 0.88, y: 32, autoAlpha: 0 },
-          { scale: 1, y: 0, autoAlpha: 1, stagger: 0.15, duration: 0.68, ease: 'back.out(1.4)' },
-          0.39,
-        );
-      orbitPaths.forEach((path, i) => {
-        const length = path.getTotalLength();
-        start.fromTo(
-          path,
-          { strokeDasharray: length, strokeDashoffset: length },
-          { strokeDashoffset: 0, duration: 1.02, ease: 'power2.inOut' },
-          0.17 + i * 0.13,
-        );
-      });
-      start.fromTo(traveller, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
-    }
-    const travel = gsap.fromTo(
-      traveller,
-      { strokeDashoffset: -40 },
-      {
-        strokeDashoffset: -955,
-        duration: 4.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        paused: true,
-      },
-    );
-    let entered = !atHome;
-    const runTravel = () => {
-      const r = hero.getBoundingClientRect();
-      if (entered && !document.hidden && r.bottom > 0 && r.top < innerHeight) travel.resume();
-      else travel.pause();
-    };
-    start.eventCallback('onComplete', () => {
-      entered = true;
-      runTravel();
-    });
+    // The initial entrance and orbital dot run in CSS, without opacity gates.
+    // GSAP owns scroll-driven movement and event-triggered parallax.
+    const entered = true;
     // Scrub transforms on parents separate from entrance transforms on children.
     gsap
       .timeline({
@@ -108,7 +30,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
           end: 'bottom top',
           scrub: 0.65,
           invalidateOnRefresh: true,
-          onToggle: runTravel,
         },
       })
       .to(
@@ -121,16 +42,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
         0,
       )
       .to(intro, { y: () => (viewport.matches ? -27 : -8), ease: 'none' }, 0);
-    ScrollTrigger.create({
-      trigger: hero,
-      start: 'top bottom',
-      end: 'bottom top',
-      onEnter: runTravel,
-      onEnterBack: runTravel,
-      onLeave: () => travel.pause(),
-      onLeaveBack: () => travel.pause(),
-    });
-    document.addEventListener('visibilitychange', runTravel);
     // On entering the impact strip, count up the existing numbers once.
     const numbers = document.querySelectorAll('.metrics b');
     ScrollTrigger.create({
@@ -210,49 +121,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     cta.addEventListener('pointerleave', deactivate);
     cta.addEventListener('focus', activate);
     cta.addEventListener('blur', deactivate);
-    // No waiting for optional dashboard or video files. Bypass loader on anchored links.
-    if (atHome && !loader.hidden) {
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        gsap
-          .timeline({ onComplete: closeLoader })
-          .to('.loader-progress', { scaleX: 1, duration: 0.2, ease: 'power2.out' })
-          .to('.loader-inner', { y: -18, opacity: 0, duration: 0.25, ease: 'power2.in' }, '>-.04')
-          .to(
-            loader,
-            { yPercent: -100, duration: 0.53, ease: 'power3.inOut', onStart: () => start.play() },
-            '>-.12',
-          );
-      };
-      gsap.fromTo(
-        '.loader-inner',
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.34, ease: 'power2.out' },
-      );
-      gsap.to('.loader-progress', { scaleX: 0.72, duration: 0.42, ease: 'power2.out' });
-      // Portrait is preloaded; a network/decode failure cannot hold the overlay.
-      const ready =
-        typeof portrait.decode === 'function' ? portrait.decode().catch(() => {}) : Promise.resolve();
-      Promise.race([ready, new Promise((resolve) => setTimeout(resolve, 450))]).then(finish);
-      const skip = () => {
-        if (finished && loader.hidden) return;
-        finished = true;
-        gsap.killTweensOf([loader, ...loader.querySelectorAll('*')]);
-        restore();
-      };
-      document.addEventListener('wheel', skip, { once: true, passive: true });
-      document.addEventListener('touchstart', skip, { once: true, passive: true });
-      document.addEventListener('keydown', skip, { once: true });
-      window.addEventListener('hashchange', skip, { once: true });
-    } else {
-      closeLoader();
-      if (atHome) start.play();
-      else runTravel();
-    }
     return () => {
-      document.removeEventListener('visibilitychange', runTravel);
       if (pointerMove) hero.removeEventListener('pointermove', pointerMove);
       if (pointerLeave) hero.removeEventListener('pointerleave', pointerLeave);
       cta.removeEventListener('pointerenter', activate);
@@ -385,7 +254,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
       root.classList.remove('gsap-sections');
       ctx.revert();
       hero.classList.remove('gsap-hero');
-      closeLoader();
     }
   });
 })();

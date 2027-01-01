@@ -315,7 +315,7 @@ h1 svg {
   height: 94%;
   object-fit: contain;
   object-position: center bottom;
-  animation: enter 0.6s ease-out;
+  animation: portrait-enter .45s ease-out;
 }
 .orbit {
   width: 108%;
@@ -1244,9 +1244,29 @@ h1 span {
   margin-bottom: 0.18em;
 }
 .traveller {
-  stroke: var(--ink);
+  /* The moving dot follows the same Bezier using compositor-only transforms. */
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
   animation: travel 5s ease-in-out infinite alternate;
+  will-change: transform;
 }
+.orbit-travel { aspect-ratio: 640 / 600; height: auto; pointer-events: none; }
+.traveller::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.2%;
+  aspect-ratio: 1;
+  background: var(--ink);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-offscreen .traveller, .hero-offscreen .callout { animation-play-state: paused; }
+
 .metrics b {
   font-variant-numeric: tabular-nums;
 }
@@ -1440,13 +1460,29 @@ h1 span {
   margin-left: 1em;
 }
 @keyframes travel {
-  0% {
-    stroke-dashoffset: -40;
-  }
-  100% {
-    stroke-dashoffset: -955;
-  }
+  0% { transform: translate3d(4.659%, 78.654%, 0); }
+  5% { transform: translate3d(7.157%, 80.190%, 0); }
+  10% { transform: translate3d(10.536%, 80.993%, 0); }
+  15% { transform: translate3d(14.686%, 81.116%, 0); }
+  20% { transform: translate3d(19.497%, 80.614%, 0); }
+  25% { transform: translate3d(24.860%, 79.542%, 0); }
+  30% { transform: translate3d(30.666%, 77.952%, 0); }
+  35% { transform: translate3d(36.806%, 75.900%, 0); }
+  40% { transform: translate3d(43.170%, 73.440%, 0); }
+  45% { transform: translate3d(49.648%, 70.626%, 0); }
+  50% { transform: translate3d(56.132%, 67.511%, 0); }
+  55% { transform: translate3d(62.512%, 64.151%, 0); }
+  60% { transform: translate3d(68.679%, 60.599%, 0); }
+  65% { transform: translate3d(74.523%, 56.910%, 0); }
+  70% { transform: translate3d(79.935%, 53.138%, 0); }
+  75% { transform: translate3d(84.806%, 49.337%, 0); }
+  80% { transform: translate3d(89.026%, 45.561%, 0); }
+  85% { transform: translate3d(92.487%, 41.864%, 0); }
+  90% { transform: translate3d(95.078%, 38.301%, 0); }
+  95% { transform: translate3d(96.690%, 34.926%, 0); }
+  100% { transform: translate3d(97.214%, 31.793%, 0); }
 }
+@keyframes portrait-enter { from { transform: translateY(8px) scale(.99); } to { transform: none; } }
 @keyframes wheel {
   to {
     transform: rotate(360deg);
@@ -1538,7 +1574,7 @@ h1 span {
     animation-delay: 0.48s;
   }
   .portrait {
-    animation: pop 0.8s cubic-bezier(0.22, 0.73, 0.33, 1) both;
+    animation: portrait-enter .45s cubic-bezier(0.22, 0.73, 0.33, 1) both;
   }
   .sun {
     animation: disc 0.92s ease-out;
@@ -2277,7 +2313,12 @@ summary {
   background: var(--paper);
   color: var(--ink);
   overflow: hidden;
-  pointer-events: auto;
+  pointer-events: none;
+  animation: loader-dismiss .32s ease-out forwards;
+}
+@keyframes loader-dismiss {
+  0%, 18% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
 }
 .loader-inner {
   display: grid;
@@ -2316,6 +2357,7 @@ summary {
   background: var(--lime);
   transform: scaleX(0);
   transform-origin: left center;
+  animation: sweep .26s ease-out forwards;
 }
 .loader-label {
   color: var(--grey);
@@ -2323,7 +2365,7 @@ summary {
   letter-spacing: 0.045em;
 }
 .gsap-hero
-  :is(.intro, .intro h1 span, .role, .special, .actions, .portrait, .sun, .art .callout, .traveller) {
+  :is(.intro, .intro h1 span, .role, .special, .actions, .portrait, .sun, .art .callout) {
   animation: none !important;
   transition: none;
 }
@@ -2642,4 +2684,14 @@ summary {
 }
 @media (prefers-reduced-motion: reduce) {
   .arc-dot::before { transition: none; }
+}
+
+/* A network failure still keeps every creative accessible in a native scroller. */
+.brand-buttons [hidden], .arc-navigation[hidden] { display: none !important; }
+#creative.arc-fallback { display: flex; height: auto; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding: 12px 8px 24px; }
+#creative.arc-fallback .brand-card { position: relative; top: auto; left: auto; translate: none; transform: none; scroll-snap-align: center; cursor: default; }
+#creative.arc-fallback .brand-card .tile { pointer-events: auto; }
+/* The tracker is decorative; reduce motion keeps it out of the composition. */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-travel { display: none; }
 }

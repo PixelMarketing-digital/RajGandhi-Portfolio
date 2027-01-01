@@ -82,3 +82,40 @@ test('portfolio presents the updated profile, expertise, and project order', () 
   assert.deepEqual(platforms.find(p => p.id === 'apple').reports.map(r => r.id), ['installs']);
   assert.match(html.split('id="contact"')[1], /Let’s Start a\s*<br\s*\/?>(?:\s|&nbsp;)*Conversation/);
 });
+
+test('search engines and AI discovery receive valid static files instead of HTML', () => {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.match(readFileSync('dist/robots.txt', 'utf8'), /^User-agent: \*\s+Allow: \//);
+  assert.ok(readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: ' + canonical + 'sitemap.xml'));
+  assert.ok(readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>' + canonical + '</loc>'));
+  const llms = readFileSync('dist/llms.txt', 'utf8');
+  assert.match(llms, /^# Raj Gandhi/);
+  for (const [, id] of llms.matchAll(/pages\.dev\/#([\w-]+)/g))
+    assert.ok(html.includes('id="' + id + '"'), id);
+  const ard = readFileSync('dist/.well-known/ard.json', 'utf8');
+  assert.equal(ard, readFileSync('dist/.well-known/ai-catalog.json', 'utf8'));
+  assert.deepEqual(JSON.parse(ard).entries, []);
+  assert.match(readFileSync('dist/404.html', 'utf8'), /Page not found/);
+});
+
+test('production security policy authorizes exact build scripts with integrity hashes', async () => {
+  const { createHash } = await import('node:crypto');
+  const headers = readFileSync('dist/_headers', 'utf8');
+  assert.match(headers, /X-Frame-Options: DENY/);
+  assert.match(headers, /Strict-Transport-Security: max-age=31536000/);
+  assert.match(headers, /Cross-Origin-Opener-Policy: same-origin/);
+  const csp = headers.match(/Content-Security-Policy: ([^\n]+)/)[1];
+  assert.match(csp, /require-trusted-types-for 'script'/);
+  assert.match(csp, /frame-ancestors 'none'/);
+  const scriptPolicy = csp.match(/script-src ([^;]+)/)[1];
+  assert.match(scriptPolicy, /'self'/);
+  assert.doesNotMatch(scriptPolicy, /unsafe-inline|unsafe-eval/);
+  for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const type = attrs.match(/\btype="([^"]+)"/)?.[1];
+    if (type && !['module', 'text/javascript', 'application/javascript'].includes(type)) continue;
+    const src = attrs.match(/\bsrc="([^"]+)"/)?.[1];
+    const hash = 'sha256-' + createHash('sha256').update(src ? readFileSync('dist' + src) : code).digest('base64');
+    assert.ok(scriptPolicy.includes("'" + hash + "'"));
+    if (src) assert.ok(attrs.includes('integrity="' + hash + '"'));
+  }
+});

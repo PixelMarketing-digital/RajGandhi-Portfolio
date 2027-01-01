@@ -1,6 +1,7 @@
 ---
 import { brands } from '../data/brands';
 import calendar from '../data/calendar.json';
+import { previewPath } from '../../scripts/project-previews.mjs';
 ---
 
 <div id="content" hidden>
@@ -54,11 +55,11 @@ import calendar from '../data/calendar.json';
   </div>
 </div>
 <template id="brand-cards">
-  {brands.map(({ id, name, logo, items }) => (
+  {brands.map(({ id, name, logo, items }, index) => (
     <article class:list={['brand-card', id]} aria-label={name}>
       <div class="brand-heading">
         <span class="brand-mark" aria-hidden="true">
-          <img alt="" src={`/assets/${logo}.webp`} />
+          <img alt="" src={previewPath(logo)} decoding="async" fetchpriority={index === 0 ? 'high' : 'low'} />
         </span>
         <h3>{name}</h3>
       </div>
@@ -72,8 +73,11 @@ import calendar from '../data/calendar.json';
           >
             <img
               decoding="async"
+              loading="eager"
+              fetchpriority={index === 0 ? 'high' : 'low'}
               alt={title}
-              src={`/assets/${asset}${duration ? '-poster' : ''}.webp`}
+              src={previewPath(asset + (duration ? '-poster' : ''))}
+              data-original={`/assets/${asset}${duration ? '-poster' : ''}.webp`}
             />
             <span class="zoom" aria-hidden="true">
               {duration ? (

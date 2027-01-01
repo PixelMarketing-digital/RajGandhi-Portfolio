@@ -37,7 +37,7 @@ const period = 'period' in initial ? initial.period : '';
       <Industries platform={first} />
     </div>
     <div id="report" class:list={{ 'actual-case': !!period }} aria-live="polite">
-      <CampaignReport platform={first} report={initial} />
+      <CampaignReport platform={first} report={initial} initial />
     </div>
   </div>
   <!-- Templates keep inactive dashboards out of the initial image requests. -->

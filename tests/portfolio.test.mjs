@@ -10,7 +10,7 @@ const file = path => assert.ok(statSync('dist/' + path).size > 0, path);
 test('the built page has working section, script, stylesheet and media references', () => {
   for (const [, ref] of html.matchAll(/(?:href|src|data-video)="([^"]+)"/g)) {
     if (ref.startsWith('#')) assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
-    if (ref.startsWith('/')) file(ref.slice(1));
+    if (ref.startsWith('/')) file(ref.slice(1).split(/[?#]/)[0]);
   }
   for (const id of ['home','about','experience','expertise','skills','work','certification','contact']) {
     assert.ok(html.includes('id="' + id + '"'), id);
@@ -27,7 +27,7 @@ test('all campaigns have four KPIs and a non-interactive dashboard', () => {
       const template = html.split('<template id="report-' + key + '">')[1]?.split('</template>')[0];
       assert.ok(template, key);
       assert.equal(template.match(/<b>/g)?.length, 4, key);
-      assert.ok(template.includes('/' + (report.image ?? 'assets/dashboard-' + key + '.svg')), key);
+      assert.ok(template.includes('/' + (report.image ?? 'assets/dashboard-' + key + '.svg') + '?v='), key);
       assert.equal(template.includes('· Demo'), !report.kpis, key);
       assert.doesNotMatch(template, /<button|class="zoom"/);
       for (const [amount] of report.kpis ?? []) assert.ok(template.includes(amount), key);
@@ -118,4 +118,28 @@ test('production security policy authorizes exact build scripts with integrity h
     assert.ok(scriptPolicy.includes("'" + hash + "'"));
     if (src) assert.ok(attrs.includes('integrity="' + hash + '"'));
   }
+});
+
+
+test('brand cards use fingerprinted thumbnails while previews retain original images', () => {
+  const template = html.split('<template id="brand-cards">')[1].split('</template>')[0];
+  const thumbs = new Set([...template.matchAll(/src="(\/assets\/previews\/[^"]+\.webp)"/g)].map(match => match[1]));
+  assert.equal(thumbs.size, new Set(brands.flatMap(({ logo, items }) => [logo, ...items.map(([asset, , duration]) => asset + (duration ? '-poster' : ''))])).size);
+  let originalBytes = 0, thumbnailBytes = 0;
+  for (const { items } of brands) {
+    for (const [asset, , duration] of items) {
+      const name = asset + (duration ? '-poster' : '');
+      const original = '/assets/' + name + '.webp';
+      assert.ok(template.includes('data-original="' + original + '"'), name);
+      const thumb = [...thumbs].find(path => path.startsWith('/assets/previews/' + name + '.'));
+      assert.match(thumb, /\.[a-f0-9]{12}\.webp$/);
+      originalBytes += statSync('dist' + original).size;
+      thumbnailBytes += statSync('dist' + thumb).size;
+    }
+  }
+  assert.ok(thumbnailBytes < originalBytes * 0.35, 'Thumbnail payload should be substantially smaller');
+  assert.doesNotMatch(template, /<video\b/);
+  const headers = readFileSync('dist/_headers', 'utf8');
+  assert.match(headers, /\/assets\/previews\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(headers, /\/assets\/dashboard-\*\s+Cache-Control: public, max-age=86400/);
 });

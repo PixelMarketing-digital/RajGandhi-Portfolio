@@ -1,6 +1,9 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import { secureStaticBuild } from './scripts/static-security.mjs';
+import { prepareProjectPreviews } from './scripts/project-previews.mjs';
+
+await prepareProjectPreviews();
 
 // Keep the large interview in smaller Git files and serve one original MP4.
 const interview = 'public/assets/mehta-interview.mp4';

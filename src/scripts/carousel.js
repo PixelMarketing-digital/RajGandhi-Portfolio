@@ -60,6 +60,7 @@ export function startCarousel(track, viewport, modal) {
       card.style.visibility = far === 0 ? 'hidden' : 'visible';
     });
     select(mod(Math.round(position.value), length));
+    track.classList.remove('arc-preparing');
   }
 
   function resize() {

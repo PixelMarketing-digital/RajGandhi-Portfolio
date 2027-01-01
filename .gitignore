@@ -7,3 +7,5 @@ dist/
 *.log
 .openai/
 public/assets/mehta-interview.mp4
+
+public/assets/previews/

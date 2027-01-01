@@ -55,6 +55,12 @@ export function secureStaticBuild({ dir }) {
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/previews/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/dashboard-*
+  Cache-Control: public, max-age=86400
+
 /robots.txt
   Content-Type: text/plain; charset=utf-8
 

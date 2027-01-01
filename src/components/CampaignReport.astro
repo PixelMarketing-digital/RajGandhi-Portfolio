@@ -1,13 +1,15 @@
 ---
 import type platforms from '../data/platforms.json';
+import { dashboardPath } from '../../scripts/project-previews.mjs';
 
 type Platform = (typeof platforms)[number];
 interface Props {
   platform: Platform;
   report: Platform['reports'][number];
+  initial?: boolean;
 }
 
-const { platform, report } = Astro.props;
+const { platform, report, initial = false } = Astro.props;
 const money = (amount: number) => '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 const demo = !('kpis' in report);
 const image = demo ? `assets/dashboard-${platform.id}-${report.id}.svg` : report.image;
@@ -28,10 +30,12 @@ if (!pairs || !image || !alt) throw new Error(`Incomplete campaign data: ${platf
 <div class="shot">
   <img
     alt={alt}
-    src={`/${image}`}
+    src={dashboardPath(image)}
     width={demo ? 1100 : report.width}
     height={demo ? 570 : report.height}
     decoding="async"
+    loading={initial ? 'lazy' : 'eager'}
+    fetchpriority={initial ? 'low' : 'high'}
   />
 </div>
 <div class="kpis">

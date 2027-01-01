@@ -1629,7 +1629,6 @@ h1 span {
     animation: float 3.3s infinite ease-in-out;
   }
   .kpis > div,
-  .gallery,
   .shot {
     animation: pop 0.45s both;
   }
@@ -2246,10 +2245,10 @@ summary {
 }
 @media (prefers-reduced-motion: no-preference) {
   .industries {
-    animation: platform-industries 0.36s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: platform-industries 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
   .report-arrival {
-    animation: platform-report 0.44s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    animation: platform-report 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
   #report.report-arrival .shot,
   #report.report-arrival .kpis > div {
@@ -2267,7 +2266,7 @@ summary {
   }
   @keyframes platform-report {
     from {
-      opacity: 0.25;
+      opacity: 0.75;
       transform: translateY(12px);
     }
     to {
@@ -2685,6 +2684,11 @@ summary {
 @media (prefers-reduced-motion: reduce) {
   .arc-dot::before { transition: none; }
 }
+
+/* Show the first card while animation code is loading, rather than a blank frame. */
+#creative.arc-preparing .brand-card:not(:first-child) { visibility: hidden; }
+#creative.arc-preparing .brand-card:first-child { z-index: 100; cursor: default; }
+#creative.arc-preparing .brand-card:first-child .tile { pointer-events: auto; }
 
 /* A network failure still keeps every creative accessible in a native scroller. */
 .brand-buttons [hidden], .arc-navigation[hidden] { display: none !important; }

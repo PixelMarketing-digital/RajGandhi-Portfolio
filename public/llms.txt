@@ -10,7 +10,7 @@ Raj Gandhi is based in Vadodara, India. The portfolio covers Meta Ads, Google Ad
 - [About and experience](https://rajgandhi-portfolio.pages.dev/#about): Professional background and approach to advertising.
 - [Expertise](https://rajgandhi-portfolio.pages.dev/#expertise): Paid media, tracking, content strategy, CRM, automation and app marketing.
 - [Performance marketing projects](https://rajgandhi-portfolio.pages.dev/#work): Industry-specific campaign examples.
-- [Content strategy projects](https://rajgandhi-portfolio.pages.dev/#content-strategy): Brand creative campaigns and a sample content calendar.
+- [Content strategy projects](https://rajgandhi-portfolio.pages.dev/#content-strategy): Brand creative campaigns and a monthly content planning workbook.
 - [Skills and tools](https://rajgandhi-portfolio.pages.dev/#skills): Marketing platforms, analytics, CRM and AI tools.
 - [Certification](https://rajgandhi-portfolio.pages.dev/#certification): Google Ads Search Professional Certification.
 - [Contact](https://rajgandhi-portfolio.pages.dev/#contact): Professional contact options.

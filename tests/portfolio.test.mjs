@@ -143,3 +143,14 @@ test('brand cards use fingerprinted thumbnails while previews retain original im
   assert.match(headers, /\/assets\/previews\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
   assert.match(headers, /\/assets\/dashboard-\*\s+Cache-Control: public, max-age=86400/);
 });
+
+test('content calendar previews the final linked workbook without an external embed', () => {
+  const calendar = html.split('id="content-calendar"')[1].split('</section>')[0];
+  assert.ok(calendar.includes('href="https://drive.google.com/file/d/1kaJga9IdxB2msiCtRTXmaJnqmw9K_NRn/view?usp=drivesdk"'));
+  assert.match(calendar, /Open full calendar/);
+  assert.equal(calendar.match(/<tr>/g)?.length, 13);
+  assert.match(calendar, /First coffee of the year/);
+  assert.match(calendar, /January favourites/);
+  assert.doesNotMatch(calendar, /<iframe|Download CSV|Sample content calendar/);
+  assert.doesNotMatch(html, /A two-week sample plan|id="calendar-preview"/);
+});

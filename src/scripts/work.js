@@ -171,7 +171,6 @@ track.addEventListener('click', (event) => {
   });
   openMedia(title, video);
 });
-$('#preview').onclick = () => openMedia('Sample content calendar', clone('calendar-preview'));
 
 function openCarousel() {
   if (track.children.length) return;
@@ -208,9 +207,9 @@ tabs.forEach((button) =>
 );
 
 function selectContent() {
-  if (location.hash === '#content-strategy') {
+  if (['#content-strategy', '#content-calendar'].includes(location.hash)) {
     $('[data-tab="content"]').click();
-    $('#content-strategy').scrollIntoView({ behavior: 'instant' });
+    $(location.hash).scrollIntoView({ behavior: 'instant' });
   }
 }
 addEventListener('hashchange', selectContent);

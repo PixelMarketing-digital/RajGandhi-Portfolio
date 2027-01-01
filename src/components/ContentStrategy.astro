@@ -44,15 +44,64 @@ import { previewPath } from '../../scripts/project-previews.mjs';
     <div id="arc-dots" aria-label="Choose a brand" role="group"></div>
     <span class="arc-hint">Swipe to explore <span aria-hidden="true">↔</span></span>
   </div>
-  <div class="calendar">
-    <div>
-      <h3>Content calendar</h3>
-      <p>A two-week sample plan for Santushti and A4 Power Strikers.</p>
+  <section class="calendar" id="content-calendar" aria-labelledby="calendar-title">
+    <div class="calendar-heading">
+      <div>
+        <h3 id="calendar-title">Content calendar</h3>
+        <p>Monthly content planning, approval and publishing.</p>
+      </div>
+      <a class="btn" href={calendar.link} target="_blank" rel="noopener noreferrer">
+        Open full calendar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 18 18 6M6 6h12v12" />
+        </svg>
+      </a>
     </div>
-    <button class="btn" id="preview">
-      Preview spreadsheet
-    </button>
-  </div>
+    <div class="calendar-sheet">
+      <div class="calendar-sheet-bar">
+        <span class="calendar-file-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M4 9h16M4 15h16M12 9v12" />
+          </svg>
+        </span>
+        <div class="calendar-sheet-name">
+          <strong>Social media content calendar</strong>
+          <span>Planner · Excel workbook</span>
+        </div>
+        <span class="calendar-sheet-label">Preview</span>
+      </div>
+      <div class="calendar-metrics" aria-label="Calendar summary">
+        {calendar.metrics.map(([amount, label]) => (
+          <div><strong>{amount}</strong><span>{label}</span></div>
+        ))}
+      </div>
+      <div class="calendar-scroll" tabindex="0" role="region" aria-label="Content calendar planner, scroll to see all rows and columns">
+        <table class="calendar-table">
+          <thead>
+            <tr>{calendar.columns.map(label => <th scope="col">{label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {calendar.rows.map(([date, status, format, title, content, caption, link]) => (
+              <tr>
+                <td class="calendar-date">{date}</td>
+                <td><span class:list={['calendar-status', 'status-' + status.toLowerCase().replaceAll(' ', '-')]}>{status}</span></td>
+                <td>{format}</td>
+                <td class="calendar-post-title">{title}</td>
+                <td>{content}</td>
+                <td>{caption}</td>
+                <td class="calendar-empty">{link || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="calendar-sheet-footer">
+        <span class="calendar-sheet-tab">Planner</span>
+        <span>{calendar.rows.length} entries · Static preview of linked workbook</span>
+      </div>
+    </div>
+  </section>
 </div>
 <template id="brand-cards">
   {brands.map(({ id, name, logo, items }, index) => (
@@ -97,30 +146,4 @@ import { previewPath } from '../../scripts/project-previews.mjs';
       </div>
     </article>
   ))}
-</template>
-<template id="calendar-preview">
-  <table>
-    <thead>
-      <tr>
-        {calendar[0].map((label) => (
-          <th scope="col">{label}</th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {calendar.slice(1).map((row) => (
-        <tr>
-          {row.map((value) => (
-            <td>{value}</td>
-          ))}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <a class="btn" download="content-calendar.csv" href="/assets/content-calendar.csv">
-    Download CSV{' '}
-    <svg>
-      <use href="#download" />
-    </svg>
-  </a>
 </template>

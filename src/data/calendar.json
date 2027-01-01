@@ -1,83 +1,144 @@
-[
-  [
-    "Week",
-    "Day",
-    "Brand",
+{
+  "link": "https://drive.google.com/file/d/1kaJga9IdxB2msiCtRTXmaJnqmw9K_NRn/view?usp=drivesdk",
+  "metrics": [
+    [
+      "12",
+      "Total posts"
+    ],
+    [
+      "4",
+      "Reels"
+    ],
+    [
+      "8",
+      "Posts"
+    ],
+    [
+      "3",
+      "Published"
+    ],
+    [
+      "9",
+      "Remaining"
+    ]
+  ],
+  "columns": [
+    "Post Date",
+    "Status",
     "Format",
-    "Creative brief",
-    "Call to action",
-    "KPI"
+    "Post Title",
+    "Post Content",
+    "Post Caption",
+    "Creative Link"
   ],
-  [
-    "1",
-    "Mon",
-    "Santushti",
-    "Post",
-    "Berry bliss · Strawberry shake",
-    "Save for your next visit",
-    "Saves"
-  ],
-  [
-    "1",
-    "Tue",
-    "A4 Power Striker",
-    "Post",
-    "Bring the power · Teaser",
-    "Tag a teammate",
-    "Mentions"
-  ],
-  [
-    "1",
-    "Thu",
-    "Santushti",
-    "Post",
-    "Fudge rush · Chocolate shake",
-    "Share with a friend",
-    "Shares"
-  ],
-  [
-    "1",
-    "Sat",
-    "A4 Power Striker",
-    "Post",
-    "Make it count · Team spirit",
-    "Name your team",
-    "Comments"
-  ],
-  [
-    "2",
-    "Mon",
-    "Santushti",
-    "Story",
-    "Strawberry or chocolate?",
-    "Vote for a flavour",
-    "Poll responses"
-  ],
-  [
-    "2",
-    "Wed",
-    "A4 Power Striker",
-    "Reel",
-    "Your move · Motion poster",
-    "Tag your team",
-    "Shares"
-  ],
-  [
-    "2",
-    "Fri",
-    "Santushti",
-    "Reel",
-    "Pick your shake · Flavour vote",
-    "Comment with your pick",
-    "Replies"
-  ],
-  [
-    "2",
-    "Sun",
-    "A4 Power Striker",
-    "Story",
-    "Repost favourite team tags",
-    "Mention a teammate",
-    "Mentions"
+  "rows": [
+    [
+      "01 Jan 2027",
+      "Published",
+      "Reel",
+      "First coffee of the year",
+      "What is in your first cup of the year?",
+      "Start the year with your favourite brew. Tell us your order.",
+      ""
+    ],
+    [
+      "01 Jan 2027",
+      "Published",
+      "Static",
+      "Holiday opening hours",
+      "Stopping by today?",
+      "Our doors are open until 5 pm today. Save our hours.",
+      ""
+    ],
+    [
+      "03 Jan 2027",
+      "Published",
+      "Carousel",
+      "Espresso at home",
+      "Why does your espresso taste sour?",
+      "Try a finer grind before changing your beans. Save this guide.",
+      ""
+    ],
+    [
+      "04 Jan 2027",
+      "Scheduled",
+      "Video",
+      "A day with our roaster",
+      "What happens before a bean turns brown?",
+      "Follow a batch from green beans to the cooling tray. Watch the full roast.",
+      ""
+    ],
+    [
+      "06 Jan 2027",
+      "In review",
+      "Static",
+      "Meet our first regular",
+      "She still orders the same drink.",
+      "Ask a regular to share the story behind her usual order. Share your café memory.",
+      ""
+    ],
+    [
+      "08 Jan 2027",
+      "In progress",
+      "Video",
+      "Oat milk taste test",
+      "Can our barista spot the oat milk?",
+      "Film a blind taste test with two identical cups. Guess before the reveal.",
+      ""
+    ],
+    [
+      "11 Jan 2027",
+      "Approved",
+      "Carousel",
+      "Office brew guide",
+      "One grinder for a team of twenty?",
+      "Three ways to keep office coffee fresh between breaks. Send this to your team.",
+      ""
+    ],
+    [
+      "14 Jan 2027",
+      "Pending",
+      "Reel",
+      "Pick the next blend",
+      "Chocolate or citrus?",
+      "Use a poll to choose our next guest espresso. Vote for a blend.",
+      ""
+    ],
+    [
+      "16 Jan 2027",
+      "Delayed",
+      "Reel",
+      "Weekend tasting",
+      "Taste the same bean brewed three ways.",
+      "Show the tasting setup and share the booking link. Reserve a seat.",
+      ""
+    ],
+    [
+      "20 Jan 2027",
+      "In progress",
+      "Static",
+      "How we cut waste",
+      "Where do the coffee grounds go?",
+      "Show how a local garden uses our spent grounds. Ask about collection.",
+      ""
+    ],
+    [
+      "23 Jan 2027",
+      "Pending",
+      "Reel",
+      "Cold brew recipe",
+      "Make tomorrow’s coffee tonight.",
+      "Share the steeping time and a simple filter method. Bookmark the recipe.",
+      ""
+    ],
+    [
+      "31 Jan 2027",
+      "Pending",
+      "Carousel",
+      "January favourites",
+      "Which drink would you bring back?",
+      "Feature the three most requested drinks of January. Comment with your pick.",
+      ""
+    ]
   ]
-]
+}

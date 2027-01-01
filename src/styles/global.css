@@ -2318,7 +2318,7 @@ summary {
 }
 @keyframes loader-dismiss {
   0%, 18% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
+  100% { opacity: 0; }
 }
 .loader-inner {
   display: grid;

@@ -9,6 +9,10 @@ Open the address printed by Astro, normally http://localhost:4321/. The Work sec
 
 ## Production
 
+Cloudflare Pages builds main and serves https://rajgandhi-portfolio.pages.dev/ from dist.
+The original workers.dev address uses legacy-redirect.js to forward existing links to Pages.
+Astro generates responsive images from src/assets/raj-color.webp.
+
     npm run build
     npm test
     npm run preview
@@ -27,4 +31,3 @@ Serve the generated dist directory at the site root. Use npm run build as the ho
 - src/styles/global.css holds the theme and responsive rules. src/scripts contains navigation, tabs, the carousel and GSAP motion.
 
 Build again after editing. The dist directory is generated and may be overwritten.
-# RajGandhi-Portfolio

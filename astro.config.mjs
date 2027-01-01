@@ -10,5 +10,6 @@ if (!existsSync(interview)) {
 
 export default defineConfig({
   output: 'static',
+  build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 });

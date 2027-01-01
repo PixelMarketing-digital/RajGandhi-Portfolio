@@ -257,48 +257,6 @@
         ],
         "goal": "Scaling App Installs",
         "description": "Managed six Apple Ads app install campaigns across two markets. Discovery campaigns for finding new keywords, combined with keyword targeting and ongoing bid optimisation, delivered 5,001 installs."
-      },
-      {
-        "id": "health-fitness",
-        "name": "Health & fitness",
-        "unit": "Installs",
-        "prev": 650,
-        "now": 910,
-        "spend": 63700,
-        "last": "2.4×",
-        "goal": "Subscription acquisition",
-        "description": "Group high-intent wellness keywords and test product page variants. Measure trial starts and subscriptions alongside installs.",
-        "cost": "Cost per install",
-        "lastLabel": "ROAS",
-        "type": "Search Results"
-      },
-      {
-        "id": "utilities",
-        "name": "Utilities",
-        "unit": "Installs",
-        "prev": 900,
-        "now": 1140,
-        "spend": 79800,
-        "last": "3.1×",
-        "goal": "Utility app discovery",
-        "description": "Use category and competitor keyword groups with separate bids. Track first-use activation and in-app purchases after install.",
-        "cost": "Cost per install",
-        "lastLabel": "ROAS",
-        "type": "Search Results"
-      },
-      {
-        "id": "lifestyle",
-        "name": "Lifestyle",
-        "unit": "Installs",
-        "prev": 500,
-        "now": 750,
-        "spend": 60000,
-        "last": "2.6×",
-        "goal": "Lifestyle app acquisition",
-        "description": "Compare brand and non-brand keyword performance. Prioritise keywords that deliver engaged new users.",
-        "cost": "Cost per install",
-        "lastLabel": "ROAS",
-        "type": "Search Results"
       }
     ]
   }

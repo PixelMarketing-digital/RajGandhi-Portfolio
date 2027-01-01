@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { portrait, sizes } from '../assets/portrait';
 import Loader from '../components/Loader.astro';
 import Icons from '../components/Icons.astro';
 import Header from '../components/Header.astro';
@@ -18,7 +19,15 @@ import PreviewDialog from '../components/PreviewDialog.astro';
       name="description"
       content="Raj Gandhi is a performance marketing specialist in Vadodara, India. Explore his work in paid acquisition, sales, content strategy and lead generation."
     />
-    <link rel="preload" as="image" href="/assets/raj-color.webp" />
+    <link rel="canonical" href="https://rajgandhi-portfolio.pages.dev/" />
+    <link
+      rel="preload"
+      as="image"
+      href={portrait.src}
+      imagesrcset={portrait.srcSet.attribute}
+      imagesizes={sizes}
+      fetchpriority="high"
+    />
     <link rel="icon" href="/assets/mark.svg" />
   </head>
   <body id="top">

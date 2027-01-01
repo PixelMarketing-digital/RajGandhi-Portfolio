@@ -1,3 +1,7 @@
+---
+import { portrait, sizes } from '../assets/portrait';
+---
+
 <section class="hero wrap" id="home" aria-label="Raj Gandhi">
   <div class="art">
     <div class="sun"></div>
@@ -7,7 +11,9 @@
     </svg>
     <img
       class="portrait"
-      src="/assets/raj-color.webp"
+      src={portrait.src}
+      srcset={portrait.srcSet.attribute}
+      sizes={sizes}
       width="850"
       height="1053"
       alt="Raj Gandhi in a denim shirt"

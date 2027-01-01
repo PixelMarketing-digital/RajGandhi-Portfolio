@@ -25,7 +25,7 @@ function updateIndicator() {
   const active = options.querySelector('[aria-pressed="true"]');
   if (!active || !options.clientWidth) return;
   options.style.setProperty('--indicator-x', active.offsetLeft + 'px');
-  options.style.setProperty('--indicator-w', active.offsetWidth + 'px');
+  options.style.setProperty('--indicator-w', String(active.offsetWidth));
 }
 
 function showReport(button) {

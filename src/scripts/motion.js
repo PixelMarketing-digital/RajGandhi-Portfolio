@@ -235,9 +235,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
       // Portrait is preloaded; a network/decode failure cannot hold the overlay.
       const ready =
         typeof portrait.decode === 'function' ? portrait.decode().catch(() => {}) : Promise.resolve();
-      Promise.race([ready, new Promise((resolve) => setTimeout(resolve, 800))]).then(() =>
-        setTimeout(finish, 280),
-      );
+      Promise.race([ready, new Promise((resolve) => setTimeout(resolve, 450))]).then(finish);
       const skip = () => {
         if (finished && loader.hidden) return;
         finished = true;
@@ -277,15 +275,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     const { distance = 22, scale = 1, duration = 0.68, stagger = 0.08, start = 'top 94%' } = options;
     const tween = gsap.fromTo(
       els,
-      { opacity: 0.08, y: distance, scale },
+      // Keep text at full contrast even before the scroll trigger fires.
+      { y: distance, scale },
       {
-        opacity: 1,
         y: 0,
         scale: 1,
         duration,
         stagger,
         ease: 'power3.out',
-        clearProps: 'opacity,transform',
+        clearProps: 'transform',
         scrollTrigger: { trigger: element, start, once: true, toggleActions: 'play none none none' },
       },
     );

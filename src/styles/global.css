@@ -2144,7 +2144,7 @@ summary {
   border-bottom: 1px solid var(--rule);
   gap: 0;
   --indicator-x: 0px;
-  --indicator-w: 0px;
+  --indicator-w: 0;
 }
 .platform-choice {
   flex: 0 0 auto;
@@ -2182,13 +2182,11 @@ summary {
   bottom: -0.5px;
   left: 0;
   height: 4px;
-  width: var(--indicator-w);
-  border-radius: 0;
+  width: 1px;
+  transform-origin: left;
   background: var(--lime);
-  transform: translateX(var(--indicator-x));
-  transition:
-    transform 0.38s cubic-bezier(0.24, 0.8, 0.24, 1),
-    width 0.38s cubic-bezier(0.24, 0.8, 0.24, 1);
+  transform: translateX(var(--indicator-x)) scaleX(var(--indicator-w));
+  transition: transform 0.38s cubic-bezier(0.24, 0.8, 0.24, 1);
   pointer-events: none;
 }
 #campaigns .note {

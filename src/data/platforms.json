@@ -39,16 +39,32 @@
       {
         "id": "education",
         "name": "Education",
-        "unit": "Leads",
-        "prev": 350,
-        "now": 490,
-        "spend": 73500,
-        "last": "4.2×",
-        "goal": "Course enquiries",
-        "description": "Separate course-specific ads from general admissions ads. Match the form to the programme and check how many enquiries turn into enrolments.",
-        "cost": "Cost per lead",
-        "lastLabel": "ROAS",
-        "type": "Meta campaigns"
+        "type": "Lead Form",
+        "image": "assets/dashboard-meta-education.webp",
+        "width": 1024,
+        "height": 233,
+        "period": "1–31 August 2026",
+        "alt": "Meta Ads education campaign dashboard, 1–31 August 2026, showing 1,273 lead form results at ₹232.54 per lead, ₹2,96,023.42 spent and 8,52,589 impressions.",
+        "kpis": [
+          [
+            "1,273",
+            "Admission Inquiries"
+          ],
+          [
+            "₹232.54",
+            "Cost per Lead"
+          ],
+          [
+            "8.52L+",
+            "Impressions"
+          ],
+          [
+            "150+",
+            "Campus Visits"
+          ]
+        ],
+        "goal": "Admission Inquiry",
+        "description": "Developed a performance-driven Meta Ads strategy for an educational institution to connect with prospective students and parents. Through focused audience targeting, compelling ad creatives and streamlined enquiry forms, the campaign generated 1,273 admission enquiries, creating opportunities for campus visits and enrolments."
       },
       {
         "id": "food",
@@ -139,85 +155,6 @@
         ],
         "goal": "Turning Property Interest into Site Visits",
         "description": "A real estate project needed potential buyers, not just ad views. Through targeted paid promotion, lead forms and WhatsApp gave interested people two easy ways to enquire, helping move conversations towards a visit. My focus: the right audience, clear creatives and continuous improvement."
-      }
-    ]
-  },
-  {
-    "id": "google",
-    "name": "Google Ads",
-    "icon": "ads",
-    "color": "#28866b",
-    "heading": "Google Ads",
-    "reports": [
-      {
-        "id": "healthcare",
-        "name": "Healthcare",
-        "unit": "Leads",
-        "prev": 180,
-        "now": 252,
-        "spend": 63000,
-        "last": "3.4×",
-        "goal": "Appointment enquiries",
-        "description": "Target treatment and appointment intent with dedicated landing pages. Compare booked appointments with cost per lead.",
-        "cost": "Cost per lead",
-        "lastLabel": "ROAS",
-        "type": "Search"
-      },
-      {
-        "id": "education",
-        "name": "Education",
-        "unit": "Leads",
-        "prev": 220,
-        "now": 330,
-        "spend": 59400,
-        "last": "4.0×",
-        "goal": "Admissions enquiries",
-        "description": "Organise search campaigns around programmes, location and admissions intent. Track qualified enquiries and enrolments.",
-        "cost": "Cost per lead",
-        "lastLabel": "ROAS",
-        "type": "Search"
-      },
-      {
-        "id": "real-estate",
-        "name": "Real estate",
-        "unit": "Leads",
-        "prev": 120,
-        "now": 168,
-        "spend": 100800,
-        "last": "10",
-        "goal": "Property enquiries",
-        "description": "Use location and property-type search terms, matched landing pages and enquiry qualification. Compare site visits and bookings with spend.",
-        "cost": "Cost per lead",
-        "lastLabel": "Bookings",
-        "type": "Search"
-      },
-      {
-        "id": "home-services",
-        "name": "Home services",
-        "unit": "Leads",
-        "prev": 100,
-        "now": 145,
-        "spend": 43500,
-        "last": "4.1×",
-        "goal": "Local service leads",
-        "description": "Target high-intent service and location searches. Track calls, form submissions and confirmed jobs separately.",
-        "cost": "Cost per lead",
-        "lastLabel": "ROAS",
-        "type": "Search"
-      },
-      {
-        "id": "ecommerce",
-        "name": "E-commerce",
-        "unit": "Purchases",
-        "prev": 200,
-        "now": 290,
-        "spend": 87000,
-        "last": "4.8×",
-        "goal": "Online orders",
-        "description": "Group products by margin and demand, optimise shopping feeds and track purchase value. Adjust budget using revenue and contribution.",
-        "cost": "Cost per purchase",
-        "lastLabel": "ROAS",
-        "type": "Shopping"
       }
     ]
   },

@@ -66,8 +66,8 @@ test('old addresses keep their paths and campaign parameters on the canonical ho
 
 test('portfolio presents the updated profile, expertise, and project order', () => {
   const section = id => html.split('id="' + id + '"')[1].split('</section>')[0];
-  assert.equal(section('about').match(/<p>/g)?.length, 4);
-  assert.ok(section('about').includes('meaningful business growth'));
+  assert.equal(section('about').match(/<p>/g)?.length, 3);
+  assert.ok(section('about').includes('stop, click and take action'));
   assert.equal(section('experience').match(/class="row"/g)?.length, 2);
   assert.doesNotMatch(section('experience'), /Freelance/);
   assert.equal(section('expertise').match(/<details /g)?.length, 5);

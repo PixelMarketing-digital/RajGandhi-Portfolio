@@ -185,20 +185,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     reveal('#certification h2');
     reveal('.credential', '.credential', { distance: 21, duration: 0.7 });
     reveal('.outro h2');
-    reveal('.outro p', '.outro p', { distance: 18, duration: 0.75 });
     reveal('.footart', '.footart', { distance: 16, scale: 0.89, duration: 0.9 });
-    // The footer's existing graphic rotates gently in response to scrolling.
-    // The reveal animates the wrapper, so these transforms never compete.
-    gsap.fromTo(
-      '.footart svg',
-      { rotation: -24 },
-      {
-        rotation: 42,
-        ease: 'none',
-        transformOrigin: '50% 50%',
-        scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.75 },
-      },
-    );
+    // The footer ring rotates continuously via CSS so it stays animated even when idle.
     reveal('#contact .contact', '#contact .contact', { distance: 17, duration: 0.65 });
     reveal('#contact .bottom', '#contact .bottom', { distance: 12, duration: 0.55 });
   });

@@ -1626,7 +1626,8 @@ h1 span {
   fill: none;
   stroke: var(--lime);
   stroke-width: 1.4;
-  animation: wheel 32s linear infinite;
+  transform-origin: 50% 50%;
+  animation: wheel 18s linear infinite;
 }
 .contact a {
   display: inline-flex;
@@ -2594,9 +2595,6 @@ summary {
 /* GSAP owns the scroll reveals. The former CSS animation remains as a fallback. */
 .gsap-sections .arrive,
 .gsap-sections .arrive :is(.row, .skill-row, .credential, .focus-list) {
-  animation: none !important;
-}
-.gsap-sections .footart svg {
   animation: none !important;
 }
 .gsap-sections .studio:not(.motion-in-view) :is(.cursor, .ripples circle, .columns path, .play) {
